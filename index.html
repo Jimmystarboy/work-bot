@@ -45,6 +45,7 @@
 
   <script>
     const LIFF_ID = '2013390635-7vu71J6B';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbwpX9zgrLzH3HMQ59CWStPlMlHKOq-RQ3XhvvHwrjs-pkUMlK7SZpZS_g780iUGClJFA/exec';
     const statusBox = document.getElementById('status');
     const loginButton = document.getElementById('login');
 
@@ -59,7 +60,30 @@
         }
 
         const profile = await liff.getProfile();
+        
+const token = liff.getIDToken();
 
+if (!token) {
+  throw new Error('ไม่พบ LINE ID Token กรุณาตรวจสอบ OpenID Scope');
+}
+
+const response = await fetch(API_URL, {
+  method: 'POST',
+  redirect: 'follow',
+  headers: {
+    'Content-Type': 'text/plain;charset=utf-8'
+  },
+  body: JSON.stringify({
+    action: 'init',
+    token: token
+  })
+});
+
+const result = await response.json();
+
+if (result.error) {
+  throw new Error(result.error);
+}
         statusBox.textContent =
     'เชื่อมต่อ LINE สำเร็จ\n' +
     'ชื่อผู้ใช้: ' + profile.displayName + '\n' +
