@@ -61,9 +61,10 @@
         const profile = await liff.getProfile();
 
         statusBox.textContent =
-          'เชื่อมต่อ LINE สำเร็จ\n' +
-          'ชื่อผู้ใช้: ' + profile.displayName + '\n' +
-          'สถานะ: พร้อมทดสอบ Backend';
+    'เชื่อมต่อ LINE สำเร็จ\n' +
+    'ชื่อผู้ใช้: ' + profile.displayName + '\n' +
+    'LINE User ID: ' + profile.userId + '\n' +
+    'สถานะ: พร้อมทดสอบ Backend';
       } catch (error) {
         statusBox.textContent =
           'เกิดข้อผิดพลาด\n' + error.message;
