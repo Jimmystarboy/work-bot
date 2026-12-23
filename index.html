@@ -5,10 +5,76 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WORK BOT</title>
+  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      padding: 24px;
+      text-align: center;
+    }
+    .card {
+      background: white;
+      padding: 24px;
+      border-radius: 14px;
+      max-width: 420px;
+      margin: 40px auto;
+    }
+    button {
+      background: #06c755;
+      color: white;
+      border: 0;
+      padding: 14px 24px;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    #status {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      line-height: 1.7;
+    }
+  </style>
 </head>
 <body>
-  <h1>WORK BOT</h1>
-  <p>ระบบส่งงาน DB</p>
-  <p>GitHub Pages พร้อมใช้งาน</p>
+  <div class="card">
+    <h2>WORK BOT</h2>
+    <p>ระบบส่งงานแผนก DB</p>
+    <p id="status">กำลังตรวจสอบ LIFF...</p>
+    <button id="login" hidden onclick="login()">เข้าสู่ระบบ LINE</button>
+  </div>
+
+  <script>
+    const LIFF_ID = '2013390635-7vu71J6B';
+    const statusBox = document.getElementById('status');
+    const loginButton = document.getElementById('login');
+
+    async function main() {
+      try {
+        await liff.init({ liffId: LIFF_ID });
+
+        if (!liff.isLoggedIn()) {
+          statusBox.textContent = 'เชื่อมต่อ LIFF สำเร็จ กรุณาเข้าสู่ระบบ';
+          loginButton.hidden = false;
+          return;
+        }
+
+        const profile = await liff.getProfile();
+
+        statusBox.textContent =
+          'เชื่อมต่อ LINE สำเร็จ\n' +
+          'ชื่อผู้ใช้: ' + profile.displayName + '\n' +
+          'สถานะ: พร้อมทดสอบ Backend';
+      } catch (error) {
+        statusBox.textContent =
+          'เกิดข้อผิดพลาด\n' + error.message;
+      }
+    }
+
+    function login() {
+      liff.login();
+    }
+
+    main();
+  </script>
 </body>
 </html>
